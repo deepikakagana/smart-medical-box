@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediBox Care — Caregiver Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20" />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">MediBox Care</span>
+            <span class="brand-sub">Caregiver Portal</span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-section-label">Overview</p>
+        <button class="nav-item active" data-nav="dashboard" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <p class="nav-section-label">Care Management (Stage 2)</p>
+        <button class="nav-item" data-nav="schedules" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          <span>Medicine Schedules</span>
+          <span class="nav-badge">Stage 2</span>
+        </button>
+
+        <button class="nav-item" data-nav="history" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 3" />
+          </svg>
+          <span>Dose History</span>
+          <span class="nav-badge">Stage 2</span>
+        </button>
+
+        <button class="nav-item" data-nav="stock" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+          </svg>
+          <span>Medicine Stock</span>
+          <span class="nav-badge">Stage 2</span>
+        </button>
+
+        <button class="nav-item" data-nav="notifications" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span>Notifications</span>
+          <span class="nav-badge">Stage 2</span>
+        </button>
+
+        <button class="nav-item" data-nav="settings" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Settings</span>
+          <span class="nav-badge">Stage 2</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="caregiver-card">
+          <div class="caregiver-avatar" id="caregiver-initials">RK</div>
+          <div class="caregiver-info">
+            <p class="caregiver-name" id="caregiver-name">Rahul Kumar</p>
+            <p class="caregiver-role">Primary Caregiver (Sample)</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18" />
+            </svg>
+          </button>
+          <div>
+            <h1 class="page-title">Caregiver Dashboard</h1>
+            <p class="page-subtitle">Stage 1 Prototype • Sample Data Mode</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="toggle-device-btn" class="btn btn-outline" type="button">
+            Simulate Offline
+          </button>
+          <button id="reset-sample-btn" class="btn btn-primary" type="button">
+            Reset Sample Data
+          </button>
+        </div>
+      </header>
+
+      <!-- Toast / Stage Info Banner -->
+      <div id="ui-toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Dashboard Content -->
+      <main class="dashboard-content">
+        <!-- Patient & Device Status Hero Banner -->
+        <section class="card patient-banner" aria-label="Patient and device status">
+          <div class="patient-details">
+            <div class="patient-avatar" aria-hidden="true">KD</div>
+            <div>
+              <div class="patient-label-row">
+                <span class="eyebrow">Monitored Patient</span>
+                <span id="device-status-pill" class="status-pill status-online">
+                  <span class="status-dot"></span>
+                  <span id="device-status-text">Device Online</span>
+                </span>
+              </div>
+              <h2 id="patient-name" class="patient-name">Mrs. Kamala Devi</h2>
+              <p class="patient-meta">
+                <span id="patient-age">Age 72</span> •
+                Device ID: <strong id="device-id">ESP32-MEDBOX-01</strong> •
+                Last Synced: <span id="last-synced">Just now</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="next-dose-box">
+            <span class="eyebrow">Next Scheduled Medicine</span>
+            <div class="next-dose-main">
+              <strong id="next-medicine-name">Metformin 500mg</strong>
+              <span id="next-medicine-time" class="next-dose-time">02:00 PM • Afternoon</span>
+            </div>
+            <p class="next-dose-note">RTC schedule active on device</p>
+          </div>
+        </section>
+
+        <!-- Key Metrics Grid -->
+        <section class="metrics-grid" aria-label="Today's dose summary">
+          <article class="card metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Total Scheduled Today</span>
+              <span class="metric-icon icon-blue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </span>
+            </div>
+            <p id="total-doses" class="metric-value">0</p>
+            <p class="metric-foot">Configured daily doses</p>
+          </article>
+
+          <article class="card metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Acknowledged Doses</span>
+              <span class="metric-icon icon-green" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+            </div>
+            <p id="acknowledged-doses" class="metric-value text-success">0</p>
+            <p class="metric-foot">Physical button pressed on box</p>
+          </article>
+
+          <article class="card metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Pending Doses</span>
+              <span class="metric-icon icon-amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </span>
+            </div>
+            <p id="pending-doses" class="metric-value text-warning">0</p>
+            <p class="metric-foot">Remaining for today</p>
+          </article>
+
+          <article class="card metric-card">
+            <div class="metric-header">
+              <span class="metric-label">Estimated Medicine Stock</span>
+              <span class="metric-icon icon-blue" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg>
+              </span>
+            </div>
+            <div class="stock-value-row">
+              <p id="stock-remaining" class="metric-value">0</p>
+              <span id="stock-badge" class="pill pill-ok">Healthy</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="stock-progress-bar" class="progress-fill" style="width: 60%"></div>
+            </div>
+            <p class="metric-foot">Estimate from recorded events (Threshold: <span id="stock-threshold">5</span>)</p>
+          </article>
+        </section>
+
+        <!-- Two-Column Main Grid: Today's Schedule & Recent Notifications -->
+        <section class="content-grid">
+          <!-- Today's Schedule Card -->
+          <article class="card panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Today's Medicine Schedule</h2>
+                <p class="panel-subtitle">Click "Simulate Ack" to test live UI updates</p>
+              </div>
+            </div>
+
+            <div class="disclaimer-box">
+              <strong>Important:</strong> "Acknowledged" means the patient pressed the physical acknowledgement button on the device. It does not verify physical medicine ingestion.
+            </div>
+
+            <div id="today-schedule-list" class="schedule-list">
+              <!-- Populated by js/app.js -->
+            </div>
+          </article>
+
+          <!-- Recent Notifications Card -->
+          <article class="card panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Recent Notifications</h2>
+                <p class="panel-subtitle">Latest device &amp; caregiver alerts</p>
+              </div>
+              <button id="clear-notifications-btn" class="btn btn-text" type="button">
+                Mark All Read
+              </button>
+            </div>
+
+            <ul id="notifications-list" class="notification-list">
+              <!-- Populated by js/app.js -->
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/sampleData.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
